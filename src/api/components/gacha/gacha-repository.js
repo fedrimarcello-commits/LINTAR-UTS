@@ -36,10 +36,14 @@ async function ambilHistoriUser(idUser) {
   return Riwayat.find({ id_user: idUser }).populate('id_hadiah');
 }
 
+async function ambilSemuaHadiah() {
+  return Hadiah.find({});
+}
 module.exports = {
   hitungGachaUserHariIni,
   ambilHadiahTersedia,
   catatRiwayat,
   kurangiKuotaHadiah,
   ambilHistoriUser,
+  ambilSemuaHadiah,
 };

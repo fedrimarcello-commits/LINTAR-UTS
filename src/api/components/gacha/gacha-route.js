@@ -11,4 +11,5 @@ module.exports = (app) => {
 
   route.get('/histori/:id', gachaController.lihatHistoriUser);
 
+  route.get('/hadiah', gachaController.lihatDaftarHadiah);
 };

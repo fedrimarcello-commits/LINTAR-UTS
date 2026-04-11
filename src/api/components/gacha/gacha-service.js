@@ -42,7 +42,13 @@ async function dapatkanHistoriUser(idUser) {
   return histori;
 }
 
+async function dapatkanDaftarHadiah() {
+  const daftarHadiah = await gachaRepository.ambilSemuaHadiah();
+  return daftarHadiah;
+}
+
 module.exports = {
   lakukanGacha,
   dapatkanHistoriUser,
+  dapatkanDaftarHadiah,
 };
