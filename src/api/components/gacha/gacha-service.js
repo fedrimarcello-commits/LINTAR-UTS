@@ -47,8 +47,40 @@ async function dapatkanDaftarHadiah() {
   return daftarHadiah;
 }
 
+async function dapatkanPemenangDisamarkan() {
+  const pemenangMentah = await gachaRepository.ambilDaftarPemenang();
+  const hasilSensor = [];
+
+  for (let i = 0; i < pemenangMentah.length; i++) {
+    const data = pemenangMentah[i];
+    
+    if (data.id_user && data.id_user.fullName) {
+      const namaAsli = data.id_user.fullName;
+      let namaDisamarkan = '';
+
+      for (let j = 0; j < namaAsli.length; j++) {
+        const huruf = namaAsli[j];
+        if (huruf === ' ') {
+          namaDisamarkan += ' '; 
+        } else if (Math.random() > 0.5) {
+          namaDisamarkan += '*'; 
+        } else {
+          namaDisamarkan += huruf; 
+        }
+      }
+
+      hasilSensor.push({
+        nama_pemenang: namaDisamarkan
+      });
+    }
+  }
+
+  return hasilSensor;
+}
+
 module.exports = {
   lakukanGacha,
   dapatkanHistoriUser,
   dapatkanDaftarHadiah,
+  dapatkanPemenangDisamarkan,
 };

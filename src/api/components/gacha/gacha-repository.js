@@ -39,6 +39,13 @@ async function ambilHistoriUser(idUser) {
 async function ambilSemuaHadiah() {
   return Hadiah.find({});
 }
+
+async function ambilDaftarPemenang() {
+  return Riwayat.find({ id_hadiah: { $ne: null } })
+    .populate('id_user')
+    .populate('id_hadiah');
+}
+
 module.exports = {
   hitungGachaUserHariIni,
   ambilHadiahTersedia,
@@ -46,4 +53,5 @@ module.exports = {
   kurangiKuotaHadiah,
   ambilHistoriUser,
   ambilSemuaHadiah,
+  ambilDaftarPemenang,
 };

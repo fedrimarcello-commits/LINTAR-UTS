@@ -16,3 +16,27 @@
 2. Create a new folder in `./src/api/components` (if needed). Remember to separate your codes to repositories, services, controllers, and routes.
 3. Add the new route in `./src/api/routes.js`.
 4. Test your new endpoints in the API client app.
+
+## Endpoint API Gacha
+1. Melakukan Gacha
+Method: `POST`
+URL: `/api/gacha`
+Input (Body - JSON):
+  {
+    "id_user": "ID_USER_DARI_MONGODB"
+  }
+
+2. Melihat Histori Gacha User
+Method: GET
+URL: /api/gacha/histori/:id
+:id = Diisi dengan ID User (contoh: /api/gacha/histori/65a1b2c3d...)
+
+3. Melihat Daftar Hadiah
+Method: GET
+URL: /api/gacha/hadiah
+Parameter & Input: Tidak ada.
+
+4. Melihat Daftar Pemenang Tersensor
+Method: GET
+URL: /api/gacha/pemenang
+Parameter & Input: Tidak ada.

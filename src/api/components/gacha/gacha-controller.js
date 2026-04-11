@@ -46,8 +46,22 @@ async function lihatDaftarHadiah(request, response, next) {
     return next(error);
   }
 }
+
+async function lihatPemenang(request, response, next) {
+  try {
+    const daftarPemenang = await gachaService.dapatkanPemenangDisamarkan();
+    
+    return response.status(200).json({
+      pesan: 'Berhasil mengambil daftar pemenang',
+      data: daftarPemenang
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
 module.exports = {
   ngeGacha,
   lihatHistoriUser,
   lihatDaftarHadiah,
+  lihatPemenang,
 };
