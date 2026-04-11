@@ -1,0 +1,42 @@
+const gachaRepository = require('./gacha-repository');
+const { errorResponder, errorTypes } = require('../../../core/errors');
+
+async function lakukanGacha(idUser) {
+  const jumlahMainHariIni = await gachaRepository.hitungGachaUserHariIni(idUser);
+  
+  if (jumlahMainHariIni >= 5) {
+    throw errorResponder(
+      errorTypes.FORBIDDEN, 
+      'Gagal: Anda sudah mencapai batas maksimal 5 kali gacha hari ini.'
+    );
+  }
+
+  const hadiahTersedia = await gachaRepository.ambilHadiahTersedia();
+
+  const apakahMenang = Math.random() < 0.5; 
+
+  if (!apakahMenang || hadiahTersedia.length === 0) {
+    await gachaRepository.catatRiwayat(idUser, null);
+    
+    return { 
+      status: 'kalah', 
+      pesan: 'Yahh, Anda belum beruntung (Zonk). Silakan coba lagi!' 
+    };
+  }
+
+  const indexAcak = Math.floor(Math.random() * hadiahTersedia.length);
+  const hadiahDidapat = hadiahTersedia[indexAcak];
+
+  await gachaRepository.kurangiKuotaHadiah(hadiahDidapat._id);
+  await gachaRepository.catatRiwayat(idUser, hadiahDidapat._id);
+
+  return {
+    status: 'menang',
+    pesan: 'SELAMAT! Anda memenangkan undian!',
+    hadiah: hadiahDidapat.nama
+  };
+}
+
+module.exports = {
+  lakukanGacha,
+};
