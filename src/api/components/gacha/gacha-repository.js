@@ -32,9 +32,14 @@ async function kurangiKuotaHadiah(idHadiah) {
   );
 }
 
+async function ambilHistoriUser(idUser) {
+  return Riwayat.find({ id_user: idUser }).populate('id_hadiah');
+}
+
 module.exports = {
   hitungGachaUserHariIni,
   ambilHadiahTersedia,
   catatRiwayat,
   kurangiKuotaHadiah,
+  ambilHistoriUser,
 };

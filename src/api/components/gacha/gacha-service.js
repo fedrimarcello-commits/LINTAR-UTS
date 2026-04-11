@@ -37,6 +37,12 @@ async function lakukanGacha(idUser) {
   };
 }
 
+async function dapatkanHistoriUser(idUser) {
+  const histori = await gachaRepository.ambilHistoriUser(idUser);
+  return histori;
+}
+
 module.exports = {
   lakukanGacha,
+  dapatkanHistoriUser,
 };

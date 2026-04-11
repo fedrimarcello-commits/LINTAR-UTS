@@ -19,6 +19,22 @@ async function ngeGacha(request, response, next) {
   }
 }
 
+async function lihatHistoriUser(request, response, next) {
+  try {
+    const idUser = request.params.id;
+
+    const histori = await gachaService.dapatkanHistoriUser(idUser);
+    
+    return response.status(200).json({
+      pesan: 'Berhasil mengambil histori gacha',
+      data: histori
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   ngeGacha,
+  lihatHistoriUser,
 };

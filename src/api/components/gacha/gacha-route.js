@@ -9,4 +9,6 @@ module.exports = (app) => {
 
   route.post('/', gachaController.ngeGacha);
 
+  route.get('/histori/:id', gachaController.lihatHistoriUser);
+
 };
