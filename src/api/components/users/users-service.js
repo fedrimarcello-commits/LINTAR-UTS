@@ -8,17 +8,18 @@ async function getUser(id) {
   return usersRepository.getUser(id);
 }
 
-async function emailExists(email) {
-  const user = await usersRepository.getUserByEmail(email);
-  return !!user; // Return true if user exists, false otherwise
+// Ganti emailExists menjadi nimExists
+async function nimExists(nim) {
+  const user = await usersRepository.getUserByNim(nim);
+  return !!user; 
 }
 
-async function createUser(email, password, fullName) {
-  return usersRepository.createUser(email, password, fullName);
+async function createUser(nim, password, namaLengkap, prodi, tahunMasuk) {
+  return usersRepository.createUser(nim, password, namaLengkap, prodi, tahunMasuk);
 }
 
-async function updateUser(id, email, fullName) {
-  return usersRepository.updateUser(id, email, fullName);
+async function updateUser(id, nim, namaLengkap, prodi, tahunMasuk) {
+  return usersRepository.updateUser(id, nim, namaLengkap, prodi, tahunMasuk);
 }
 
 async function deleteUser(id) {
@@ -28,7 +29,7 @@ async function deleteUser(id) {
 module.exports = {
   getUsers,
   getUser,
-  emailExists,
+  nimExists,
   createUser,
   updateUser,
   deleteUser,

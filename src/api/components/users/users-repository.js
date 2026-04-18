@@ -8,16 +8,18 @@ async function getUser(id) {
   return Users.findById(id);
 }
 
-async function getUserByEmail(email) {
-  return Users.findOne({ email });
+// Ganti getUserByEmail menjadi getUserByNim
+async function getUserByNim(nim) {
+  return Users.findOne({ nim });
 }
 
-async function createUser(email, password, fullName) {
-  return Users.create({ email, password, fullName });
+// Sesuaikan parameter dengan schema baru
+async function createUser(nim, password, namaLengkap, prodi, tahunMasuk) {
+  return Users.create({ nim, password, namaLengkap, prodi, tahunMasuk });
 }
 
-async function updateUser(id, email, fullName) {
-  return Users.updateOne({ _id: id }, { $set: { email, fullName } });
+async function updateUser(id, nim, namaLengkap, prodi, tahunMasuk) {
+  return Users.updateOne({ _id: id }, { $set: { nim, namaLengkap, prodi, tahunMasuk } });
 }
 
 async function changePassword(id, password) {
@@ -31,7 +33,7 @@ async function deleteUser(id) {
 module.exports = {
   getUsers,
   getUser,
-  getUserByEmail,
+  getUserByNim,
   createUser,
   updateUser,
   changePassword,
